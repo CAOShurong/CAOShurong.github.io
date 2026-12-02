@@ -50,10 +50,27 @@ All three are complete, unmodified figures, displayed with author/journal, figur
 ## Version 3.2 signature
 - `assets/fonts/allura-signature.woff2` and `allura.css`: self-hosted Allura, subset to the literal `CAOShurong`, from https://fonts.google.com/specimen/Allura . SIL Open Font License retained in `OFL-allura.txt`, source https://raw.githubusercontent.com/google/fonts/main/ofl/allura/OFL.txt . Dark-purple cursive homepage link replaces the header monogram and duplicate name.
 
-## Upstream contribution illustrations, December 2026
+## Upstream contribution illustrations, 3 December 2026
 
-Three original explanatory schematics accompany the linked changes. The plotted examples are illustrative. They use no experimental measurements or third-party figure assets.
+The ten 900 × 540 WebP diagrams illustrate the linked changes. Numerical results come from the FabIO benchmark and scikit-rf simulation documented in their PRs.
 
-- `upstream-rf.webp` shows a pair of reciprocal complex transmission roots and their distances from an estimate. [scikit-rf #1483](https://github.com/scikit-rf/scikit-rf/pull/1483)
-- `upstream-layout.webp` shows that translating a rectangular GDSII array preserves its pair of defining vectors. [GDSTK #334](https://github.com/heitzmann/gdstk/pull/334)
-- `upstream-acquisition.webp` shows a path through actuator coordinates with an external parameter carried by each suggestion. [Bluesky Adaptive #149](https://github.com/bluesky/bluesky-adaptive/pull/149)
+### Ten linked PR cases
+
+- `upstream-detector.webp` — FabIO #686: Fit2D detector-mask rows move from per-bit loops to NumPy bit packing while preserving little-endian order, row padding, and zero/nonzero values. / FabIO #686：Fit2D 探测器掩膜从逐位循环改为 NumPy 位打包，同时保持小端顺序、行填充和零/非零值。 [Primary PR](https://github.com/silx-kit/fabio/pull/686)
+- `upstream-rf.webp` — scikit-rf #1483: compare reciprocal transmission roots with the complex estimate so the lossy root survives a phase crossing at ±180°. / scikit-rf #1483：将互为倒数的传输根与复数估计值比较，在相位跨过 ±180° 时保留有损根。 [Primary PR](https://github.com/scikit-rf/scikit-rf/pull/1483)
+- `upstream-layout.webp` — GDSTK #334: compare AREF vectors with the array’s own origin so translation does not change rectangular-array classification. / GDSTK #334：相对于阵列自身原点比较 AREF 向量，避免平移改变矩形阵列分类。 [Primary PR](https://github.com/heitzmann/gdstk/pull/334)
+- `upstream-acquisition.webp` — Bluesky Adaptive #149: route batch acquisition by actuator coordinates while carrying externally controlled settings with each point. / Bluesky Adaptive #149：按执行器坐标规划批量采集，同时让外部控制的设定跟随各实验点。 [Primary PR](https://github.com/bluesky/bluesky-adaptive/pull/149)
+- `upstream-strain.webp` — pyxem #1196: invert the full in-plane reciprocal stretch before subtracting identity when shear couples the directions. / pyxem #1196：当剪切耦合两个方向时，先对完整面内倒空间伸长矩阵求逆，再减去单位阵。 [Primary PR](https://github.com/pyxem/pyxem/pull/1196)
+- `upstream-spectra.webp` — Spectra #188: return reconstructed Ritz vectors in the original coordinate space so length and residual checks match the matrix problem. / Spectra #188：返回原坐标空间中重建的 Ritz 向量，使长度和残差检查对应原矩阵问题。 [Primary PR](https://github.com/yixuan/spectra/pull/188)
+- `upstream-jax.webp` — OpenMDAO #3850: prepare JAX `compute_primal` during final setup so the first forward evaluation can be JIT-compiled without a derivative request. / OpenMDAO #3850：在最终配置阶段准备 JAX `compute_primal`，即使没有导数请求，第一次正向求值也能即时编译。 [Primary PR](https://github.com/OpenMDAO/OpenMDAO/pull/3850)
+- `upstream-pybind.webp` — pybind11 #6204: keep a temporary conversion alive until a Python return value has transferred into C++ ownership. / pybind11 #6204：让临时转换对象存活到 Python 返回值完成向 C++ 所有权的转移。 [Primary PR](https://github.com/pybind/pybind11/pull/6204)
+- `upstream-ninja.webp` — Ninja #2851: restore documented build → rule → file lookup precedence when an edge has no local binding. / Ninja #2851：当构建边没有局部绑定时，恢复构建 → 规则 → 文件的文档化查找顺序。 [Primary PR](https://github.com/ninja-build/ninja/pull/2851)
+- `upstream-mcp.webp` — GitHub MCP Server #3146: carry URL-selected feature flags through OAuth resource discovery while retaining header precedence. / GitHub MCP Server #3146：让 URL 选择的功能开关贯穿 OAuth 资源发现，同时保留请求头优先级。 [Primary PR](https://github.com/github/github-mcp-server/pull/3146)
+
+### Three conceptual covers
+
+These 1100 × 660 editorial illustrations were created with ImageGen for this website. Each opens the technical diagram for the same PR.
+
+- `fabio-detector-cover.webp` — diffraction detector and pixel-mask concept / 衍射探测器与像素掩膜概念插画；paired with [FabIO #686](https://github.com/silx-kit/fabio/pull/686).
+- `scikit-rf-waveguide-cover.webp` — brass RF waveguide flanges and a complex-plane display / 黄铜射频波导法兰与复平面显示概念插画；paired with [scikit-rf #1483](https://github.com/scikit-rf/scikit-rf/pull/1483).
+- `pyxem-lattice-cover.webp` — a sheared crystal lattice and its diffraction pattern / 发生剪切的晶格及其衍射点阵概念插画；paired with [pyxem #1196](https://github.com/pyxem/pyxem/pull/1196).

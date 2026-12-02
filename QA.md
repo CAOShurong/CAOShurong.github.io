@@ -168,3 +168,7 @@ Live mirror Chinese recognition page rendered correctly and was visually inspect
 ## December 2026 academic edition
 
 The local build passed both existing check scripts. All 24 content routes had language counterparts and canonical metadata. Headless Edge exercised the English and Chinese entry points, menus, language switching, picture enlargement and BibTeX expansion. Viewports included 320, 390, 820, 1024, 1250 and 1440 pixels. The reviewed routes had no horizontal overflow. The public GitHub search returned 100 and 61 merged PRs in two pages (79 unique external repositories). The scikit-rf v2.3.0 and npTDMS 1.13.0 release bodies name @CAOShurong and link the corresponding fixes.
+
+## December 3 mobile gallery
+
+The static build produced 24 bilingual routes. The internal-resource, fragment, privacy and search checks passed. Headless Edge opened the home and contribution pages on the local build and on GitHub Pages at 320, 360, 390, 430, 768 and 1440 CSS pixels. All ten gallery images decoded, the five homepage previews and lead story rendered, and the checked pages fit each viewport. Topic navigation, the Spectra deep link, switching its language, FabIO and pyxem figure dialogs, and links to both named release records passed. Chinese mobile and English desktop screenshots were visually reviewed. The dated search returned 162 public merged PRs across 80 external repositories.

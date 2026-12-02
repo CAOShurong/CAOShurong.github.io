@@ -1,7 +1,7 @@
 ---
 schema_version: portable-project-memory/v1
 project_name: CAO Shurong academic website
-updated_at: "2026-09-11T14:22:41+08:00"
+updated_at: "2026-12-03T00:38:53+08:00"
 ---
 # Project Context
 ## Objective
@@ -36,3 +36,7 @@ The owner authorized redesign informed by web design references on 13 September.
 ## December 2026 academic edition
 
 The December edition supersedes the earlier editorial layout. Research remains first, with the portrait, bilingual identity, paper figures and direct navigation. The dated public upstream snapshot and featured PRs are maintained in upstream.py. Named release credits and retained upstream project records are in credits.py. The existing public Sites deployment mirrors the primary GitHub Pages site.
+
+## December 3 bilingual mobile visual gallery
+
+The homepage shows six representative examples. The bilingual contribution page presents ten cases from upstream.py with stable fragment links and an upstream credits section. The original covers and diagrams use a consistent 5:3 frame. ASSET_SOURCES.md lists their source PRs and ARTIFACTS.md records file hashes. GitHub Pages serves the current edition.

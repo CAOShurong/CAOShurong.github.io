@@ -15,7 +15,7 @@ Public site assets. Private source CV and presentations excluded.
 | A9 | assets/fonts/instrument-serif.css | 2026-09-11 | 764 | 2879948aee8248c9fd060d66135fce9f208c75ba6697e409450dcf161631f92f | VERIFIED | ASSET_SOURCES.md |
 | A10 | assets/fonts/inter-web-0.woff2 | 2026-09-11 | 48256 | 3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62 | VERIFIED | ASSET_SOURCES.md |
 | A11 | assets/fonts/inter.css | 2026-09-11 | 1442 | 71d5221b6110ac49ccbb52526dc8d8d0fb17deaee3700233f360793f201311b0 | VERIFIED | ASSET_SOURCES.md |
-| A12 | assets/fonts/noto-serif-sc.css | 2026-12-02 | 5045 | 95488c2250890a0b8fef66130310f8ad4da7e0739204d33b5e16c0750e01c707 | VERIFIED | ASSET_SOURCES.md |
+| A12 | assets/fonts/noto-serif-sc.css | 2026-12-03 | 5562 | 391c589021754c63dc57a913459cfffda708b8a01c552de8dc1120e217fa4981 | VERIFIED | ASSET_SOURCES.md |
 | A13 | assets/fonts/noto-serif-sc.woff2 | 2026-09-13 | 42076 | 4d583246159c9efd18f988dedcd1a3a7ebeceaf103d726ede857d0fc1cac010a | VERIFIED | ASSET_SOURCES.md |
 | A14 | assets/fonts/OFL-instrumentserif.txt | 2026-09-11 | 4498 | 918aca23eab7bf6b4bec8b3155432bdfc17985d2fbb2516c2629785bd1feff42 | VERIFIED | ASSET_SOURCES.md |
 | A15 | assets/fonts/OFL-inter.txt | 2026-09-11 | 4470 | f14f2b95a38f4f20cad4d27f7710593f37534c046641be0348da7c28365f4e39 | VERIFIED | ASSET_SOURCES.md |
@@ -38,17 +38,29 @@ Public site assets. Private source CV and presentations excluded.
 | A32 | assets/fonts/OFL-newsreader.txt | 2026-09-11 | 4486 | dca5a91eaf1d4a431e74801dfa745db53856bb92ec1f982506f837a00a5a94a7 | VERIFIED | ASSET_SOURCES.md |
 | A33 | assets/astropy-contribution.png | 2026-09-11 | 95437 | 74a8be44b3bf2769c8ab80e9b9b3d5a753998d7b00ef83e6ef7e1e8075ed5a9a | VERIFIED | ASSET_SOURCES.md |
 | A34 | assets/benchlineage-github.png | 2026-09-11 | 102071 | 1d8794301b1d602b12eaf33170281521c32784e549aa4fc0828fcb0da4c6e0e1 | VERIFIED | ASSET_SOURCES.md |
-| A35 | assets/fonts/noto-sans-sc-0.woff2 | 2026-12-02 | 82176 | 6009ae11cc0aa0b70770b1c447d667625f4d1cf19af0c1faac3d57f3ffdeea21 | VERIFIED | ASSET_SOURCES.md |
-| A36 | assets/fonts/noto-sans-sc-1.woff2 | 2026-12-02 | 95392 | ec5841ef4b07272daff5eef01d8ede4c760438e055e3e447bbf75c12c46d66ba | VERIFIED | ASSET_SOURCES.md |
-| A37 | assets/fonts/noto-sans-sc.css | 2026-12-02 | 5041 | a4cbe3acbdce4f1b5b22ff4d0b4643f3372013787549e3b2140cd808ef8cb07c | VERIFIED | ASSET_SOURCES.md |
+| A35 | assets/fonts/noto-sans-sc-0.woff2 | 2026-12-03 | 82400 | 28b254383534be4b06aefa64eb630d2059821894db44fb7f680ee4d75a033de8 | VERIFIED | ASSET_SOURCES.md |
+| A36 | assets/fonts/noto-sans-sc-1.woff2 | 2026-12-03 | 102180 | df4061483faae7c9953d05aae731619d809e8bed121c801e64b48fb00a732eb2 | VERIFIED | ASSET_SOURCES.md |
+| A37 | assets/fonts/noto-sans-sc.css | 2026-12-03 | 5556 | bdbb1b64d1966e4a78bf737059afb7e9d946dbb9a9f4492a004f4695db6f8ebc | VERIFIED | ASSET_SOURCES.md |
 | A38 | assets/fonts/OFL-notosanssc.txt | 2026-09-11 | 4481 | e35ffdebb2225b49814c31889cbb3ce69cb3509e6a9f431edaba5e1a6de8cd15 | VERIFIED | ASSET_SOURCES.md |
 | A39 | assets/github-mark-LICENSE.txt | 2026-09-11 | 1089 | c238f05b133887803259eefea2f82586b56c2452a9d8c75ad505c5ff5cdf3bd5 | VERIFIED | ASSET_SOURCES.md |
 | A40 | assets/github-mcp-contribution.png | 2026-09-11 | 92559 | 63612ef182676f9ad913e0ff370f2b19daeb14ed42ec113209ae1f04d18eea42 | VERIFIED | ASSET_SOURCES.md |
 | A41 | assets/fonts/allura-signature.woff2 | 2026-09-11 | 4508 | feec6c1f15a1ddba81ffe7bae5686afd438b97c1fdea3dbf56ab97c682fb66b8 | VERIFIED | ASSET_SOURCES.md |
 | A42 | assets/fonts/allura.css | 2026-09-11 | 180 | c59a847b6a86881611cd73a1b2a064439f3744a4ac52f2917d817041ccb6136c | VERIFIED | ASSET_SOURCES.md |
 | A43 | assets/fonts/OFL-allura.txt | 2026-09-11 | 4478 | c8cb4c94a558b6cb82ac5dc981a73a0b8aee35a5c52c8a7832fc0280c289ad49 | VERIFIED | ASSET_SOURCES.md |
-| ASERIF1 | assets/fonts/noto-serif-sc-0.woff2 | 2026-12-02 | 110904 | c8878ae9f9f88102e7867c9f38f7323baa3ab5221abd9f9640b4446ea8c0335f | VERIFIED | Google Fonts OFL; refreshed public-text subset |
-| ASERIF2 | assets/fonts/noto-serif-sc-1.woff2 | 2026-12-02 | 127560 | 6fb7918a984301d6987f903a1999fec919c467b14e2f7e009a2c95af8619b3e6 | VERIFIED | Google Fonts OFL; refreshed public-text subset |
-| U1 | assets/upstream-acquisition.webp | 2026-12-02 | 10428 | 60e68953580388550d0d09c6fb3a11092be385c6ed05ff660e3343bf5b119b1c | VERIFIED | Original explanatory schematic; source PR in ASSET_SOURCES.md |
-| U2 | assets/upstream-layout.webp | 2026-12-02 | 9594 | 0385c62b3a8403b8fd29ef3357b3032d5fb528be38ec428c50c3f1edce7c811b | VERIFIED | Original explanatory schematic; source PR in ASSET_SOURCES.md |
-| U3 | assets/upstream-rf.webp | 2026-12-02 | 9412 | 0737345ad1f7ae0226fee5507cc5a3263e0c00cf43bff2f65b875ce41e20bf78 | VERIFIED | Original explanatory schematic; source PR in ASSET_SOURCES.md |
+| ASERIF1 | assets/fonts/noto-serif-sc-0.woff2 | 2026-12-03 | 111224 | 7bce139d4c19bfdd6a52025be38226a53f1b4dd50addc467d192785cdb3a8db2 | VERIFIED | Google Fonts OFL; refreshed public-text subset |
+| ASERIF2 | assets/fonts/noto-serif-sc-1.woff2 | 2026-12-03 | 137964 | d0902ac9292c0d211f2243adfb526845b61d63ba991dc409baa3c6d8e2264e7f | VERIFIED | Google Fonts OFL; refreshed public-text subset |
+| U1 | assets/upstream-acquisition.webp | 2026-12-03 | 26280 | e5f955be5cef728ff54e632a32882c921289576bfeb578f66338e276209584b5 | VERIFIED | Original bilingual schematic; Bluesky Adaptive #149; ASSET_SOURCES.md |
+| U2 | assets/upstream-layout.webp | 2026-12-03 | 42492 | f960476521e69910f3a46d9dd4ff3e54d4b4b2863f3b760e7dee2d43911f681d | VERIFIED | Original bilingual schematic; GDSTK #334; ASSET_SOURCES.md |
+| U3 | assets/upstream-rf.webp | 2026-12-03 | 26176 | 37fa18d9311ae9bcaba931f423fd10de1d997baa561fcb6eca824cc1bbf0ad38 | VERIFIED | Original bilingual schematic; scikit-rf #1483; ASSET_SOURCES.md |
+| U4 | assets/upstream-detector.webp | 2026-12-03 | 40566 | 25c58abcc91695a926a10a0d84bb0a6123cacd69cfaac8eb493b4a2129bd75b5 | VERIFIED | Original bilingual schematic; FabIO #686; ASSET_SOURCES.md |
+| U5 | assets/upstream-strain.webp | 2026-12-03 | 27582 | 2f319b49600a10419c3e28ded697d16b54513c8321ab8d8768ffd57755c2ddad | VERIFIED | Original bilingual schematic; pyxem #1196; ASSET_SOURCES.md |
+| U6 | assets/upstream-spectra.webp | 2026-12-03 | 30900 | 10a7f9da831ecd1de5b3f187e13fa2870d119d03a97f55d094ea39805a8fa4b1 | VERIFIED | Original bilingual schematic; Spectra #188; ASSET_SOURCES.md |
+| U7 | assets/upstream-jax.webp | 2026-12-03 | 15558 | a1c2ebfd19245fb3b32d46bc6f770233fea396de035052bca83b1f5dc1851a2a | VERIFIED | Original bilingual schematic; OpenMDAO #3850; ASSET_SOURCES.md |
+| U8 | assets/upstream-pybind.webp | 2026-12-03 | 142214 | eae90f900273da471d16d6e2b4aa0fcf442287fcf1356feea7bca89a2d65050c | VERIFIED | Original bilingual schematic; pybind11 #6204; ASSET_SOURCES.md |
+| U9 | assets/upstream-ninja.webp | 2026-12-03 | 141988 | 10f3a3d760fa9c856848cac0db9e9af9ca5adb63cff20aa60b2c32624d08eb6b | VERIFIED | Original bilingual schematic; Ninja #2851; ASSET_SOURCES.md |
+| U10 | assets/upstream-mcp.webp | 2026-12-03 | 12906 | 7962478b785f8e57f9aafec507ff90953445b05bd08d80ba8f2bafd6078bb0be | VERIFIED | Original bilingual schematic; GitHub MCP Server #3146; ASSET_SOURCES.md |
+| U11 | assets/fabio-detector-cover.webp | 2026-12-03 | 127652 | 34fc30f83527f584f9112f9fe4dcfdd5162f1486db9cc25e4c00e36facdaf673 | VERIFIED | Original conceptual cover; paired with FabIO #686; ASSET_SOURCES.md |
+| U12 | assets/scikit-rf-waveguide-cover.webp | 2026-12-03 | 88090 | 21d3f75873a6d57598bbf09ffaf32713c8d7656e15c10642e69fce63a145b9da | VERIFIED | Original conceptual cover; paired with scikit-rf #1483; ASSET_SOURCES.md |
+| U13 | assets/pyxem-lattice-cover.webp | 2026-12-03 | 75754 | b5fcec70d67ea390a18620babfb4bf8536d8185f24a06696f5a2896637798642 | VERIFIED | Original conceptual cover; paired with pyxem #1196; ASSET_SOURCES.md |
+| FONTNOTOSANSSC2 | assets/fonts/noto-sans-sc-2.woff2 | 2026-12-03 | 6540 | 5e5dc082b02b2d96fbd2a5e1f799b04716d724a7524fd8fb0a61ffa2fe8a9593 | VERIFIED | Local Google Fonts subset, SIL OFL |
+| FONTNOTOSERIFSC2 | assets/fonts/noto-serif-sc-2.woff2 | 2026-12-03 | 7784 | ab7f80e427cf1e37cad56a7e1a6ef11ddc686019236e56e8058b1129844dd743 | VERIFIED | Local Google Fonts subset, SIL OFL |

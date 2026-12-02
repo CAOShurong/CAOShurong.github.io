@@ -48,3 +48,7 @@ Owner requests additional primary-source acknowledgements, unified Contributions
 ## D-20261202-210000-upstream
 
 The owner requested a more polished academic design and a current selection of merged upstream work, especially named contributor records. Center the primary exhibits on RF metrology, chip layout and automated experiments. Link each claim to its project and keep dated totals scoped to public external repositories. Use original bilingual-friendly schematics and preserve both established hosts.
+
+## D-20261203-003000-gallery
+
+Select six examples for the homepage and ten for the bilingual gallery. Give priority to a demonstrable engineering outcome, a distinctive correction to scientific calculations, or an official contributor credit. Show FabIO, scikit-rf and pyxem with an editorial cover that opens a separate technical diagram. Keep benchmark conditions beside the results and link each story to its merged PR.
