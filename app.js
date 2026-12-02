@@ -36,7 +36,8 @@
       status.textContent=zh?'已选中，请复制文本或下载 .bib。':'Text selected. Copy it or download the .bib file.';
     }
   }));
-  document.querySelectorAll('.paper-figure[href^="/assets/"], .figure-link[href^="/assets/"]').forEach(link => link.addEventListener('click', event => {
+  document.querySelectorAll('.paper-figure[href^="/assets/"], .figure-link[href^="/assets/"], .up-plate[href^="/assets/"]').forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const dialog = document.createElement('dialog');
     dialog.className = 'figure-dialog';
@@ -44,7 +45,17 @@
     const close = document.createElement('button');
     close.className = 'button secondary'; close.textContent = zh ? '关闭 ×' : 'Close ×';
     const figure = link.querySelector('img').cloneNode(); figure.loading = 'eager';
-    dialog.append(close, figure); document.body.append(dialog);
+    figure.src = link.href;
+    if (link.dataset.detailAlt) figure.alt = link.dataset.detailAlt;
+    dialog.append(close, figure);
+    if (link.classList.contains('up-plate')) {
+      const original = document.createElement('a');
+      original.href = link.href;
+      original.textContent = zh ? '打开原图' : 'Open full-size image';
+      original.className = 'up-original';
+      dialog.append(original);
+    }
+    document.body.append(dialog);
     close.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', e => { if(e.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => { dialog.remove(); link.focus(); });

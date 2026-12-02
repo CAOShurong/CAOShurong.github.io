@@ -1,6 +1,9 @@
 """Selected upstream acknowledgements, and links to the underlying work."""
 from html import escape
-from upstream import FEATURES, ADDITIONAL, SEARCH, SNAPSHOT
+from functools import cache
+from hashlib import sha256
+from pathlib import Path
+from upstream import ADDITIONAL, COVERS, GROUPS, HOME_SELECTION, LEAD, SEARCH, SNAPSHOT, STORIES
 
 CREDITS = [
     dict(name='GitHub MCP Server', label=('Official release · v1.12.0', '官方发布记录 · v1.12.0'),
@@ -55,19 +58,51 @@ def citation(href, label):
     return f'<a href="{escape(href, quote=True)}">{escape(label)}</a>'
 
 
-def story(item, lang):
+@cache
+def illustration(filename):
+    asset = Path(__file__).resolve().parent / 'assets' / filename
+    return f'/assets/{filename}?v={sha256(asset.read_bytes()).hexdigest()[:10]}'
+
+
+def story(key, lang, lead=False):
+    item = STORIES[key]
     pr = f"https://github.com/{item['repo']}/pull/{item['number']}"
     reference = citation(pr, f"PR #{item['number']}")
     if item.get('release'):
-        label = ('Release credit · ', '发布署名 · ')[lang] + item['version']
-        reference += citation(item['release'], label)
-    return f"""<article class="up-story">
-      <a class="up-plate" href="{pr}" aria-label="{escape(item['title'][lang])}"><img src="/assets/{item['image']}"
-         alt="{escape(item['alt'][lang])}" loading="lazy" width="840" height="450"></a>
-      <div class="up-meta"><span>{item['field'][lang]}</span><time datetime="{item['date']}">{item['date']}</time></div>
-      <h3>{citation(pr, item['title'][lang])}</h3><p class="up-project">{item['name']}</p>
-      <p class="up-description">{item['summary'][lang]}</p><div class="up-links">{reference}</div>
-      </article>"""
+        version, release = item['release']
+        reference += citation(release, ('Release credit · ', '发布署名 · ')[lang] + version)
+    filename = illustration(f"upstream-{item['image']}.webp")
+    zoom = ('Enlarge illustration', '放大示意图')[lang] + ' · ' + item['name']
+    display, alt, mark, credit = filename, item['alt'][lang], '+', ''
+    if key in COVERS:
+        cover_file, cover_alt, diagram_label = COVERS[key]
+        display, alt, mark = illustration(cover_file), cover_alt[lang], diagram_label[lang]
+        zoom = ('View diagram', '查看示意图')[lang] + ' · ' + item['name']
+        credit = '<span class="up-cover-credit" aria-hidden="true">' + ('Concept illustration', '概念插画')[lang] + '</span>'
+    result = f'<p class="up-result">{escape(item["result"][lang])}</p>' if 'result' in item else ''
+    return f"""<article class="up-story{' up-lead' if lead else ''}" id="{key}">
+      <a class="up-plate" href="{filename}" aria-label="{escape(zoom)}" data-detail-alt="{escape(item['alt'][lang])}">
+        <img src="{display}" alt="{escape(alt)}" loading="lazy" width="900" height="540">
+        {credit}<span class="up-zoom" aria-hidden="true">{mark}</span></a>
+      <div class="up-story-text"><div class="up-meta"><b>{escape(item['name'])}</b><span>{escape(item['field'][lang])}</span></div>
+        <h3>{citation(pr, item['title'][lang])}</h3>
+        <p class="up-description">{escape(item['summary'][lang])}</p>{result}
+        <div class="up-links">{reference}<time datetime="{item['date']}">{item['date']}</time></div>
+      </div></article>"""
+
+
+def home_gallery(lang):
+    route = '/zh/recognition/' if lang else '/recognition/'
+    entries = []
+    for key in HOME_SELECTION:
+        item = STORIES[key]
+        filename = COVERS[key][0] if key in COVERS else 'upstream-' + item['image'] + '.webp'
+        alt = COVERS[key][1][lang] if key in COVERS else item['alt'][lang]
+        entries.append(f"""<a href="{route}#{key}" class="up-preview">
+            <img src="{illustration(filename)}" loading="lazy" alt="{escape(alt)}" width="900" height="540">
+            <span><b>{escape(item['name'])}</b><strong>{escape(item['title'][lang])}</strong></span></a>""")
+    more = ('Explore all illustrated contributions', '浏览全部图解贡献')[lang]
+    return f'<div class="up-home">{story(LEAD, lang, lead=True)}<div class="up-previews">{"".join(entries)}{citation(route, more)}</div></div>'
 
 
 def engineering_record(item, lang):
@@ -96,15 +131,21 @@ def cards(lang, full=True):
              f'{repos} 个上游仓库合并了我的 {total} 个 PR')[lang]
     profile = citation('https://github.com/CAOShurong', '@CAOShurong')
     snapshot = f"""<div class="up-census"><span>{citation(SEARCH, count)}</span>
-        <span class="up-attribution">{profile} · <time datetime="{date}">{('2 Dec 2026','2026-12-02')[lang]}</time></span></div>"""
-    stories = '<div class="up-stories">' + ''.join(story(x, lang) for x in FEATURES) + '</div>'
+        <span class="up-attribution">{profile} · <time datetime="{date}">{date}</time></span></div>"""
     if not full:
         featured_names = {'npTDMS', 'GitHub MCP Server', 'CycloneDX'}
-        name_links = [citation(FEATURES[0]['release'], 'scikit-rf')]
+        name_links = [citation(STORIES['scikit-rf']['release'][1], 'scikit-rf')]
         name_links.extend(citation(item['source'], item['name']) for item in CREDITS if item['name'] in featured_names)
-        return snapshot + stories + '<div class="up-names"><strong>' + ('Named contributor', '上游贡献者署名')[lang] + '</strong> ' + ' · '.join(name_links) + '</div>'
+        return snapshot + home_gallery(lang) + '<div class="up-names"><strong>' + ('Named contributor', '上游贡献者署名')[lang] + '</strong> ' + ' · '.join(name_links) + '</div>'
+    jumps = [citation('#' + key, title[lang]) for key, title, _ in GROUPS]
+    jumps.append(citation('#upstream-credits', ('Project credits', '上游署名')[lang]))
+    stories = '<nav class="up-jumps" aria-label="' + ('Contribution topics', '按贡献主题跳转')[lang] + '">' + ''.join(jumps) + '</nav>'
+    stories += story(LEAD, lang, lead=True)
+    for key, title, projects in GROUPS:
+        stories += f'<section class="up-section up-gallery" id="{key}"><h2>{title[lang]}</h2><div class="up-stories">'
+        stories += ''.join(story(project, lang) for project in projects) + '</div></section>'
     selected = '<section class="up-section"><h2>' + ('More selected work', '更多代表工作')[lang] + '</h2>'
     selected += ''.join(engineering_record(x, lang) for x in ADDITIONAL) + '</section>'
-    names = '<section class="up-section"><h2>' + ('Upstream credits and project records', '上游署名与项目收录')[lang] + '</h2>'
+    names = '<section class="up-section" id="upstream-credits"><h2>' + ('Upstream credits and project records', '上游署名与项目收录')[lang] + '</h2>'
     names += '<div class="up-credits">' + ''.join(credit_record(x, lang) for x in CREDITS) + '</div></section>'
     return snapshot + stories + selected + names
