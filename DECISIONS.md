@@ -44,3 +44,7 @@ Owner requests prominent official project recognition with selected strong examp
 
 ## D-20260913-023000-editvis
 Owner requests additional primary-source acknowledgements, unified Contributions, no CV entry, explicit English default, and better Chinese type. Subsequent feedback rejects green and authorizes rethinking layout using design references, superseding the frozen-style constraint. See DESIGN_NOTES.md. Retain old CV route for inbound links but remove its visible navigation. Preserve prior tags and D-drive backups. New contributions include Syft5179, Plotly7959/7981, TheELNFileFormat152 and eLabFTW7267; the latter links retained integration tests rather than claiming a named homepage acknowledgement.
+
+## D-20261202-210000-upstream
+
+The owner requested a more polished academic design and a current selection of merged upstream work, especially named contributor records. Center the primary exhibits on RF metrology, chip layout and automated experiments. Link each claim to its project and keep dated totals scoped to public external repositories. Use original bilingual-friendly schematics and preserve both established hosts.

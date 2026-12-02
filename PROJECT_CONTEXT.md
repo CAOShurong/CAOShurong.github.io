@@ -32,3 +32,7 @@ Owner authorized a dedicated section and bilingual page for the strongest offici
 
 ## Current refinement (supersedes frozen V3.3 appearance)
 The owner authorized redesign informed by web design references on 13 September. Follow DESIGN_NOTES.md. Use purple for identity and active elements, neutral content backgrounds, differentiated page layouts, Song-style Chinese headings and readable sans body. Merge home open-source sections, link eight official upstream records, remove CV navigation and home entry points, keep Contact, and place Contributions between Publications and Projects. Root always English, irrespective of earlier language selection. Old routes and rollback history remain. Green alternative was explicitly rejected.
+
+## December 2026 academic edition
+
+The December edition supersedes the earlier editorial layout. Research remains first, with the portrait, bilingual identity, paper figures and direct navigation. The dated public upstream snapshot and featured PRs are maintained in upstream.py. Named release credits and retained upstream project records are in credits.py. The existing public Sites deployment mirrors the primary GitHub Pages site.

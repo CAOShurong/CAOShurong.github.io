@@ -49,3 +49,11 @@ All three are complete, unmodified figures, displayed with author/journal, figur
 
 ## Version 3.2 signature
 - `assets/fonts/allura-signature.woff2` and `allura.css`: self-hosted Allura, subset to the literal `CAOShurong`, from https://fonts.google.com/specimen/Allura . SIL Open Font License retained in `OFL-allura.txt`, source https://raw.githubusercontent.com/google/fonts/main/ofl/allura/OFL.txt . Dark-purple cursive homepage link replaces the header monogram and duplicate name.
+
+## Upstream contribution illustrations, December 2026
+
+Three original explanatory schematics accompany the linked changes. The plotted examples are illustrative. They use no experimental measurements or third-party figure assets.
+
+- `upstream-rf.webp` shows a pair of reciprocal complex transmission roots and their distances from an estimate. [scikit-rf #1483](https://github.com/scikit-rf/scikit-rf/pull/1483)
+- `upstream-layout.webp` shows that translating a rectangular GDSII array preserves its pair of defining vectors. [GDSTK #334](https://github.com/heitzmann/gdstk/pull/334)
+- `upstream-acquisition.webp` shows a path through actuator coordinates with an external parameter carried by each suggestion. [Bluesky Adaptive #149](https://github.com/bluesky/bluesky-adaptive/pull/149)

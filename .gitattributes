@@ -3,3 +3,4 @@
 *.webp binary
 *.jpg binary
 *.png binary
+assets/benchlineage-workflow.svg text eol=lf

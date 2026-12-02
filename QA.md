@@ -164,3 +164,7 @@ Live mirror Chinese recognition page rendered correctly and was visually inspect
 - English-root behavior: visited Chinese then root and reloaded, remained lang=en on both local and final mirror. Removed academic-language storage/redirect code entirely.
 - Seven original/new official sources returned200 and visible name/example evidence. eLabFTW7267 merge verified via GitHub API and current official ElnTest.php retains testImportBenchLineage and fixture. Plotly changelog includes both7959 and7981; Syft1.51.1 includes5179; ELN152 merged and example retained. No claim of homepage textual credit for eLabFTW.
 - This is an implemented visual revision, not an assertion of user approval or universal aesthetic quality. Chinese search rankings were not rechecked; prior indexing status is historical.
+
+## December 2026 academic edition
+
+The local build passed both existing check scripts. All 24 content routes had language counterparts and canonical metadata. Headless Edge exercised the English and Chinese entry points, menus, language switching, picture enlargement and BibTeX expansion. Viewports included 320, 390, 820, 1024, 1250 and 1440 pixels. The reviewed routes had no horizontal overflow. The public GitHub search returned 100 and 61 merged PRs in two pages (79 unique external repositories). The scikit-rf v2.3.0 and npTDMS 1.13.0 release bodies name @CAOShurong and link the corresponding fixes.

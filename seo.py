@@ -5,7 +5,7 @@ from html import escape
 ORIGIN = 'https://caoshurong.github.io'
 NAME = 'Shurong Cao'
 DESCRIPTIONS = {
-    'recognition': ('Official project acknowledgements of Shurong Cao (曹书嵘 / CAOShurong): CycloneDX, GitHub MCP Server, Plotly.js, Syft, rclone, tox and the BenchLineage upstream example.', '曹书嵘（Shurong Cao / CAOShurong）的开源贡献与项目官方署名：CycloneDX、GitHub MCP Server、Plotly.js、Syft、rclone、tox 与 BenchLineage 上游示例。'),
+    'recognition': ('Open-source work by Shurong Cao (曹书嵘 / CAOShurong) in RF calibration, chip layout and automated experiments, with merged pull requests and official contributor credits.', '曹书嵘（Shurong Cao / CAOShurong）在射频校准、芯片版图与自动化实验方面的开源贡献，附合并记录与项目官方署名。'),
     '': (
         'Shurong Cao (曹书嵘 / CAOShurong), PhD student in Electronic Engineering at CUHK. Academic homepage: semiconductor devices, BEOL, monolithic 3D integration, publications and open-source projects.',
         '曹书嵘（Shurong Cao / CAOShurong）的个人学术主页。香港中文大学电子工程博士研究生，探索半导体器件、BEOL 低温工艺与单片三维集成，展示论文、工程项目及开源工作。'),

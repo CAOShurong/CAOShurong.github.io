@@ -14,7 +14,7 @@ Edit `content.py` and `build.py` for content, and `style.css` for appearance. Ru
 - Two publications: FALCO-WAFER (co-first author, IEEE ITC-Asia 2025) and Texture-AD (fourth author, arXiv 2024 / CVM 2026). Do not double-count conference/preprint versions.
 - Public CV: `assets/Shurong-Cao-CV.pdf`, generated with `make_cv.py` using ReportLab. It is checked in so the ordinary website build needs only Python's standard library.
 - Public email is Gmail. The institutional address is a literal mask only; never put the original in metadata, link targets, source, PDF, or Git history. No private phone numbers.
-- The upstream contribution snapshot was checked on 2026-09-11: 37 merged PRs across 22 repositories and 21 owners, excluding CAOShurong-owned repositories. Refresh the query before changing the count: `author:CAOShurong is:pr is:merged -user:CAOShurong`.
+- The 2026-12-02 contribution snapshot covers 161 merged PRs in 79 external public repositories. `upstream.py` holds the dated search and selected work. `credits.py` links upstream acknowledgements. Refresh the full paginated query and deduplicate by PR URL and repository before updating the snapshot.
 - Selected software descriptions are grounded in the respective public repositories. Project links and individual PRs let readers inspect the work.
 
 See `ASSET_SOURCES.md` for visual provenance and `AI_START_HERE.md` for agent handoff. `QA.md` records executed acceptance checks and their limits.
