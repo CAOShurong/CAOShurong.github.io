@@ -3,7 +3,7 @@ from html import escape
 from functools import cache
 from hashlib import sha256
 from pathlib import Path
-from upstream import ADDITIONAL, COVERS, GROUPS, HOME_SELECTION, LEAD, SEARCH, SNAPSHOT, STORIES
+from upstream import ADDITIONAL, FIGURES, GROUPS, HOME_SELECTION, LEAD, SEARCH, SNAPSHOT, STORIES
 
 CREDITS = [
     dict(name='GitHub MCP Server', label=('Official release · v1.12.0', '官方发布记录 · v1.12.0'),
@@ -64,21 +64,23 @@ def illustration(filename):
     return f'/assets/{filename}?v={sha256(asset.read_bytes()).hexdigest()[:10]}'
 
 
-def cover_gallery(lang):
+def figure_gallery(lang):
     route = '/zh/recognition/' if lang else '/recognition/'
     tiles = []
-    for key, (filename, alt, _) in COVERS.items():
+    for key, figure in FIGURES.items():
         item = STORIES[key]
-        label = ('Enlarge cover', '放大封面')[lang] + ' · ' + item['name']
-        tiles.append(f'''<a class="cover-tile" href="{illustration(filename)}" aria-label="{escape(label)}"
-            data-story="{route}#{key}" data-project="{escape(item['name'])}">
-          <img src="{illustration(filename)}" width="1100" height="660" alt="{escape(alt[lang])}">
-          <span class="cover-caption"><strong>{escape(item['name'])}</strong><span>{escape(item['field'][lang])}</span></span>
-          <span class="cover-enlarge" aria-hidden="true">+</span></a>''')
-    return f'''<section class="cover-gallery" id="covers" aria-labelledby="covers-title">
-      <div class="cover-heading"><h2 id="covers-title">{('Open-source cover art', '开源贡献 · 概念封面')[lang]}</h2>
+        label = ('Enlarge figure', '放大图解')[lang] + ' · ' + item['name']
+        src = illustration(figure['file'])
+        pr = f"https://github.com/{item['repo']}/pull/{item['number']}"
+        tiles.append(f'''<figure class="case-figure">
+          <figcaption><div class="case-source"><b>{escape(item['name'])}</b>{citation(pr, f"PR #{item['number']}")}</div>
+          {citation(route + '#' + key, figure['caption'][lang])}</figcaption>
+          <a class="cover-tile" href="{src}" aria-label="{escape(label)}" data-story="{route}#{key}" data-project="{escape(item['name'])}">
+            <img src="{src}" width="1100" height="660" alt="{escape(figure['alt'][lang])}"></a></figure>''')
+    return f'''<section class="figure-gallery" id="covers" aria-labelledby="covers-title">
+      <div class="gallery-title"><h2 id="covers-title">{('Selected contributions', '代表性开源贡献')[lang]}</h2>
       {citation(route, ('All contributions', '全部贡献')[lang] + ' →')}</div>
-      <div class="cover-grid">{''.join(tiles)}</div></section>'''
+      <div class="figure-grid">{''.join(tiles)}</div></section>'''
 
 
 def story(key, lang, lead=False):
@@ -90,18 +92,17 @@ def story(key, lang, lead=False):
         reference += citation(release, ('Release credit · ', '发布署名 · ')[lang] + version)
     filename = illustration(f"upstream-{item['image']}.webp")
     zoom = ('Enlarge illustration', '放大示意图')[lang] + ' · ' + item['name']
-    display, alt, mark, diagram = filename, item['alt'][lang], '+', ''
-    if key in COVERS:
-        cover_file, cover_alt, diagram_label = COVERS[key]
-        display, alt = illustration(cover_file), cover_alt[lang]
-        mark = ('Cover art · Enlarge', '概念封面 · 放大')[lang]
-        zoom = mark + ' · ' + item['name']
+    display, alt, diagram = filename, item['alt'][lang], ''
+    if key in FIGURES:
+        figure = FIGURES[key]
+        diagram_label = figure['detail']
+        display, alt = illustration(figure['file']), figure['alt'][lang]
         diagram = f'<a class="up-diagram-link" href="{filename}" data-detail-alt="{escape(item["alt"][lang])}" aria-label="{escape(diagram_label[lang])}">{escape(diagram_label[lang])} ↗</a>'
     result = f'<p class="up-result">{escape(item["result"][lang])}</p>' if 'result' in item else ''
     return f"""<article class="up-story{' up-lead' if lead else ''}" id="{key}">
       <div class="up-visual"><a class="up-plate" href="{display}" aria-label="{escape(zoom)}">
         <img src="{display}" alt="{escape(alt)}" loading="lazy" width="900" height="540">
-        <span class="{'up-cover-credit' if diagram else 'up-zoom'}" aria-hidden="true">{mark}</span></a>{diagram}</div>
+        </a>{diagram}</div>
       <div class="up-story-text"><div class="up-meta"><b>{escape(item['name'])}</b><span>{escape(item['field'][lang])}</span></div>
         <h3>{citation(pr, item['title'][lang])}</h3>
         <p class="up-description">{escape(item['summary'][lang])}</p>{result}
@@ -114,13 +115,9 @@ def home_gallery(lang):
     entries = []
     for key in HOME_SELECTION:
         item = STORIES[key]
-        filename = COVERS[key][0] if key in COVERS else 'upstream-' + item['image'] + '.webp'
-        alt = COVERS[key][1][lang] if key in COVERS else item['alt'][lang]
         entries.append(f"""<a href="{route}#{key}" class="up-preview">
-            <img src="{illustration(filename)}" loading="lazy" alt="{escape(alt)}" width="900" height="540">
             <span><b>{escape(item['name'])}</b><strong>{escape(item['title'][lang])}</strong></span></a>""")
-    more = ('Explore all illustrated contributions', '浏览全部图解贡献')[lang]
-    return f'<div class="up-home">{story(LEAD, lang, lead=True)}<div class="up-previews">{"".join(entries)}{citation(route, more)}</div></div>'
+    return f'<div class="more-stories">{"".join(entries)}</div>'
 
 
 def engineering_record(item, lang):
@@ -156,7 +153,7 @@ def cards(lang, full=True):
         name_links.extend(citation(item['source'], item['name']) for item in CREDITS if item['name'] in featured_names)
         return snapshot + home_gallery(lang) + '<div class="up-names"><strong>' + ('Named contributor', '上游贡献者署名')[lang] + '</strong> ' + ' · '.join(name_links) + '</div>'
     jumps = [citation('#' + key, title[lang]) for key, title, _ in GROUPS]
-    jumps.insert(0, citation(('/zh/' if lang else '/') + '#covers', ('Cover art', '概念封面')[lang]))
+    jumps.insert(0, citation(('/zh/' if lang else '/') + '#covers', ('Featured figures', '精选图解')[lang]))
     jumps.append(citation('#upstream-credits', ('Project credits', '上游署名')[lang]))
     stories = '<nav class="up-jumps" aria-label="' + ('Contribution topics', '按贡献主题跳转')[lang] + '">' + ''.join(jumps) + '</nav>'
     stories += story(LEAD, lang, lead=True)

@@ -40,3 +40,7 @@ The December edition supersedes the earlier editorial layout. Research remains f
 ## December 3 bilingual mobile visual gallery
 
 The homepage shows six representative examples. The bilingual contribution page presents ten cases from upstream.py with stable fragment links and an upstream credits section. The original covers and diagrams use a consistent 5:3 frame. ASSET_SOURCES.md lists their source PRs and ARTIFACTS.md records file hashes. GitHub Pages serves the current edition.
+
+## Academic homepage composition
+
+The homepage introduces the researcher with the supplied portrait, the two names on independent lines, affiliation, contact links and a short research overview. The next section contains three PR-linked scientific figures with captions. On narrow phones each figure takes a full row. The other three homepage PR selections appear with the contributor records further down. The scientific figures, PR inputs and illustrative assumptions are documented in ASSET_SOURCES.md.

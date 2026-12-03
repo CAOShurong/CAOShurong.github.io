@@ -6,7 +6,7 @@ import json
 import hashlib
 from content import *
 from seo import metadata
-from credits import cards as credit_cards, cover_gallery
+from credits import cards as credit_cards, figure_gallery
 
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'site'
@@ -73,7 +73,7 @@ def official_credits(l, full=False):
                    "从芯片版图、自动化实验到科学计算，这些是我为上游项目解决的具体问题。", l)
         top = heading(tx('Open source', '开源', l), tx('Upstream contributions', '开源贡献', l), intro)
     else:
-        top = section(tx('Selected open source', '开源代表作', l),
+        top = section(tx('Further open-source work', '其他开源工作与署名', l),
                       tx('All contributions', '全部开源贡献', l), url('recognition', l))
     content = top + credit_cards(l, full)
     if full:
@@ -94,33 +94,31 @@ def home(l):
     name = tx('Shurong Cao', '曹书嵘', l)
     university = link(CUHK, tx('The Chinese University of Hong Kong', '香港中文大学', l), 'prose-link')
     advisor = link(NI_GROUP, tx('Prof. Ni Zhao', '赵霓教授', l), 'prose-link')
-    labels = (('BEOL-compatible devices', 'BEOL 兼容器件'), ('p-type oxides', 'p 型氧化物'), ('monolithic 3D integration', '单片三维集成'))
+    labels = (('BEOL-compatible devices', 'BEOL 兼容器件'), ('p‑type oxides', 'p 型氧化物'), ('monolithic 3D integration', '单片三维集成'))
     themes = [link(url('research', l) + '#theme-' + r[0], label[l], 'prose-link') for r, label in zip(RESEARCH, labels)]
-    bio = tx(f'I am a PhD student at {university}, advised by {advisor}. I study how to build new layers of semiconductor devices above finished silicon circuits, within the temperature limits of the circuitry below.',
-             f'我在{university}攻读电子工程博士，导师为{advisor}。我关注如何在已完成的硅基电路上制造新的半导体器件，同时把加工温度控制在底层电路可以承受的范围内。', l)
-    themes_text = tx(f'My interests span {themes[0]}, {themes[1]} and {themes[2]}.',
-                     f'目前探索的方向包括{themes[0]}、{themes[1]}和{themes[2]}。', l)
+    dept = link(CUHK_EE, tx("Electronic Engineering", "电子工程", l))
+    degree = tx(f'PhD student in {dept}', f'{dept}博士研究生', l)
+    bio = tx(f'Advised by {advisor}, I study how to build semiconductor devices above finished silicon circuits without exceeding their thermal budget.',
+             f'我师从{advisor}，研究如何在已完成的硅基电路上方集成新器件，并将工艺温度控制在底层电路可承受的范围内。', l)
+    themes_text = tx(f'My interests include {themes[0]}, {themes[1]} and {themes[2]}.',
+                     f'研究兴趣包括{themes[0]}、{themes[1]}和{themes[2]}。', l)
     hero = f"""
-    <section class="identity" id="about" aria-labelledby="identity-title">
-      <div class="identity-heading">
-        <p class="eyebrow">{link(CUHK_EE, tx("Electronic Engineering · CUHK", "香港中文大学 · 电子工程学系", l), "quiet-link")}</p>
-        <a class="identity-name" href="{url('experience', l)}"><h1 id="identity-title">{name}<span lang="{'en' if l else 'zh-CN'}">{tx("曹书嵘", "Shurong Cao", l)}</span></h1></a>
-        <p class="identity-role">{tx("Semiconductor devices & integration", "半导体器件与集成", l)}</p>
-      </div>
-      <figure class="identity-portrait">{portrait(l)}<figcaption>{tx("Shurong Cao · Hong Kong", "曹书嵘 · 香港", l)}</figcaption></figure>
-      {cover_gallery(l)}
-      <div class="identity-bio"><p>{bio}</p><p>{themes_text}</p>
-        <div class="identity-links">
-          {link(url('recognition', l), tx('Selected open source', '开源代表作', l), 'button')}
+    <section class="scholar-intro" id="about" aria-labelledby="identity-title">
+      <div class="scholar-photo">{portrait(l)}</div>
+      <div class="scholar-identity">
+        <h1 id="identity-title"><a href="{url('experience',l)}"><span class="scholar-name">{name}</span>
+          <span class="scholar-alias" lang="{'en' if l else 'zh-CN'}">{tx("曹书嵘","Shurong Cao",l)}</span></a></h1>
+        <p class="scholar-role"><span>{degree}</span> <span>{university}</span></p>
+        <nav class="scholar-links" aria-label="{tx('Profile links','个人主页链接',l)}">
+          {link('#covers',tx('Open source','贡献图解',l) + ' ↓')}
+          {link('#selected-publications',tx('Publications','代表论文',l))}
           {link('https://github.com/CAOShurong', 'GitHub')}
           {link('mailto:' + EMAIL, tx('Email', '邮件联系', l))}
-        </div>
+        </nav>
       </div>
+      <div class="scholar-description"><p>{bio}</p><p class="scholar-interests">{themes_text}</p></div>
     </section>"""
-    jumps = [('research-interests', 'Research interests', '研究方向'), ('selected-publications', 'Publications', '代表论文'),
-             ('recognition', 'Open source', '开源代表作'), ('research-practice', 'Engineering projects', '工程项目')]
-    index = ''.join(link('#' + anchor, tx(en, zh, l)) for anchor, en, zh in jumps)
-    hero += f'<nav class="page-index" aria-label="{tx("On this page","本页目录",l)}"><span>{tx("On this page","本页目录",l)}</span>{index}</nav>'
+    hero += figure_gallery(l)
     interests = section(tx('Research interests', '研究方向', l), tx('Research overview', '研究概述', l), url('research', l))
     research_block = f'<section class="research-home section" id="research-interests">{interests}{research_grid(l)}</section>'
     pubs = section(tx('Selected publications', '代表论文', l), tx('All publications', '全部论文', l), url('publications', l))
@@ -201,7 +199,7 @@ def shell(path,l,body,title,not_found=False):
     search_metadata=metadata(path,l,title,not_found=not_found)
     return f'''<!doctype html>
 <html lang="{language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf9fc">{search_metadata}<link rel="icon" href="/favicon.svg?v=3.1" type="image/svg+xml">{hero_preload}<link rel="stylesheet" href="/style.css?v={ASSET_VERSION}"><link rel="stylesheet" href="/contributions.css?v={ASSET_VERSION}"><script src="/app.js?v={ASSET_VERSION}" defer></script></head>
-<body data-edition="4.2" data-language="{language}" data-route="{path}"><a class="skip" href="#main">{tx('Skip to content','跳转到正文',l)}</a><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><div class="header-inner"><a class="signature-wordmark" href="{url('',l)}" aria-label="{tx('CAOShurong — Home','CAOShurong — 首页',l)}">CAOShurong</a><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">{tx('Menu','菜单',l)} <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="{tx('Main navigation','主导航',l)}">{nav}<a href="{url('contact',l)}" {"aria-current=page" if path=='contact' else ''}>{tx('Contact','联系',l)}</a><a class="github-nav" href="https://github.com/CAOShurong">GitHub ↗</a></nav><a class="language-switch" href="{alt}" lang="{'en' if l else 'zh-CN'}" hreflang="{'en' if l else 'zh-Hans'}" aria-label="{tx('切换到中文','Switch to English',l)}">{tx('中文','EN',l)}</a></div></header><main id="main" class="container { 'home' if not path else 'inner-page'}">{body}</main><footer class="site-footer"><div class="container"><div><a class="wordmark" href="{url('',l)}">{tx('Shurong Cao','曹书嵘',l)}</a><p>{tx('Semiconductor devices · Fabrication · Integration','半导体器件 · 工艺 · 集成',l)}</p></div><div class="footer-links"><button class="motion-toggle" type="button" aria-pressed="false">{tx("Pause motion Ⅱ","暂停动效 Ⅱ",l)}</button>{link('https://github.com/CAOShurong','GitHub ↗')}{link('mailto:'+EMAIL,tx('Email','邮件',l)+' ↗')}{link(url('contact',l),tx('Contact','联系',l))}</div><p class="copyright">© 2026 Shurong Cao · {tx('Updated December 2026','更新于 2026 年 12 月',l)}</p></div></footer></body></html>'''
+<body data-edition="4.3" data-language="{language}" data-route="{path}"><a class="skip" href="#main">{tx('Skip to content','跳转到正文',l)}</a><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><div class="header-inner"><a class="signature-wordmark" href="{url('',l)}" aria-label="{tx('CAOShurong — Home','CAOShurong — 首页',l)}">CAOShurong</a><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">{tx('Menu','菜单',l)} <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="{tx('Main navigation','主导航',l)}">{nav}<a href="{url('contact',l)}" {"aria-current=page" if path=='contact' else ''}>{tx('Contact','联系',l)}</a><a class="github-nav" href="https://github.com/CAOShurong">GitHub ↗</a></nav><a class="language-switch" href="{alt}" lang="{'en' if l else 'zh-CN'}" hreflang="{'en' if l else 'zh-Hans'}" aria-label="{tx('切换到中文','Switch to English',l)}">{tx('中文','EN',l)}</a></div></header><main id="main" class="container { 'home' if not path else 'inner-page'}">{body}</main><footer class="site-footer"><div class="container"><div><a class="wordmark" href="{url('',l)}">{tx('Shurong Cao','曹书嵘',l)}</a><p>{tx('Semiconductor devices · Fabrication · Integration','半导体器件 · 工艺 · 集成',l)}</p></div><div class="footer-links"><button class="motion-toggle" type="button" aria-pressed="false">{tx("Pause motion Ⅱ","暂停动效 Ⅱ",l)}</button>{link('https://github.com/CAOShurong','GitHub ↗')}{link('mailto:'+EMAIL,tx('Email','邮件',l)+' ↗')}{link(url('contact',l),tx('Contact','联系',l))}</div><p class="copyright">© 2026 Shurong Cao · {tx('Updated December 2026','更新于 2026 年 12 月',l)}</p></div></footer></body></html>'''
 
 def build():
     if OUT.resolve().parent != ROOT.resolve() or OUT.name != "site": raise RuntimeError("Unexpected build destination")

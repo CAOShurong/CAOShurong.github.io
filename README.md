@@ -19,6 +19,8 @@ Edit `content.py` and `build.py` for content, and `style.css` for appearance. Ru
 
 See `ASSET_SOURCES.md` for visual provenance and `AI_START_HERE.md` for agent handoff. `QA.md` records executed acceptance checks and their limits.
 
+To redraw the contribution figures, run `python scripts/render_contribution_figures.py` with Matplotlib, NumPy and Pillow available. To check the rendered bilingual names on a running preview, use `python scripts/check_home_layout.py http://127.0.0.1:8765` with Playwright and Chromium.
+
 
 ## Public mirror
 

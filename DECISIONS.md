@@ -56,3 +56,7 @@ Select six examples for the homepage and ten for the bilingual gallery. Give pri
 ## D-20261203-180000-covers
 
 The owner could not find the artwork from either homepage layout. Place three directly viewable covers beside the introduction on desktop and below the name and portrait on phones. Keep /#covers and /zh/#covers as permanent gallery links. Tapping the art opens the cover itself. Each featured story offers a separate diagram control.
+
+## D-20261203-162800-profile
+
+The owner flagged the wrapped Chinese and English names, the small landscape portrait and the gallery competing with the introduction. Use two clear name lines, a portrait-first mobile profile, and figure captions with direct links to the work. The owner asked for restrained academic imagery. Illustrate the software with its regression examples, reported benchmarks and explanatory schematics. This supersedes the concept covers and the first-screen mosaic of D-20261203-180000-covers.
