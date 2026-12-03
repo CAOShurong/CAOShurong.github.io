@@ -176,3 +176,7 @@ The static build produced 24 bilingual routes. The internal-resource, fragment, 
 ## December 3 cover discoverability
 
 The previous Chinese homepage placed its first contribution cover at y=2776 at 1440 × 900 and y=4746 at 390 × 844. On the live 4.2 Chinese homepage the three covers fit between y=200 and 572 on desktop and y=289 and 535 on mobile. Edge also checked 1280 × 720, 1024 × 650, 320 × 568, 768 × 850 and the English phone layout. All three covers opened at 1100 pixels, the selected case and its independent 900-pixel diagram opened, and the gallery link returned to the correct language. The ten case image dialogs and keyboard focus restoration passed on desktop. Both static check scripts passed.
+
+## December 3 academic homepage and source figures
+
+The 24-route static build passed both public-output checks. The homepage browser audit measured actual text ranges for each name in both languages, checked portrait placement and page overflow, and tested navigation between figures, full-size images and their scientific case. Edge covered 320–1536 CSS pixels. Headless WebKit covered the 320/390-pixel mobile layouts and a 1280-pixel desktop layout. The English desktop and Chinese mobile first viewports were visually reviewed. All 13 scientific figures were redrawn. Input examples and reported metrics are documented in ASSET_SOURCES.md. The optional regression check scripts/check_home_layout.py verifies the names at seven viewport widths on a running site.

@@ -1,35 +1,35 @@
 ---
 schema_version: portable-project-memory/v1
-handoff_revision: 27
-updated_at: "2026-12-03T16:01:33+08:00"
+handoff_revision: 28
+updated_at: "2026-12-03T16:38:12+08:00"
 updated_by: Codex
-base_revision: git:4b14b37823aefa60b061264ce0177fa1ab85a7fd
-workspace_fingerprint: sha256:f470775b4f844cd9c2b51c8035d53bedb54355405de36628b9b44e74634ebc9e
-context_fingerprint: sha256:81382d5ee70ad2d8a1c00aecfa9fafff6a6cf5d9131d3d814d38a3f37265bd6c
+base_revision: git:ed98dd8d171998461b8b8b739b6eccad5ece0fee
+workspace_fingerprint: sha256:639e6cba118ecac9aa373b88141e7ca7807a1c69c382a5413bb67c6efe8d79c3
+context_fingerprint: sha256:a06a45b750361db01b500acc36cca00599955031258e27059e9bdb971d5afc28
 status: complete
 ---
 # Project Handoff
 
 ## Current objective
-Make the concept covers immediately visible on desktop and phone and allow readers to enlarge the artwork itself.
+Give both languages a composed academic homepage, a well-framed portrait, and figures that explain the actual upstream contributions.
 
 ## Confirmed state
-Edition 4.2 is live on the canonical GitHub Pages host. The gallery is at https://caoshurong.github.io/#covers and https://caoshurong.github.io/zh/#covers. Three labeled cover tiles sit in the first viewport in the tested layouts. Clicking the artwork opens the full cover. The case page contains a separate technical diagram link. The dated 162-PR snapshot and ten illustrated cases carry over from 4.1.
+GitHub Pages published edition 4.3 from ed98dd8d171998461b8b8b739b6eccad5ece0fee in run 47067424978. The EN and ZH homepages have a separate bilingual profile and a three-figure section at #covers. Six homepage selections, ten cases, release acknowledgements and the dated public contribution snapshot remain available.
 
 ## Changed artifacts
-build.py, credits.py, contributions.css and app.js implement and style the entry points and image viewer. The existing 13 WebP assets are identified in ASSET_SOURCES.md and ARTIFACTS.md.
+The homepage layout is in build.py, credits.py and contributions.css. The 13 scientific images come from scripts/render_contribution_figures.py. Inputs and original PR links are documented in ASSET_SOURCES.md. The site's portrait is the original supplied file. The generated site runs without plotting libraries.
 
 ## Verification evidence
-PASS — Full agent. The Pages run 47062466084 published 4b14b37823aefa60b061264ce0177fa1ab85a7fd. Both static checks passed. QA.md records local and live browser checks including the three desktop sizes, first-viewport photo positions, full-size display, keyboard dismissal and gallery return links.
+PASS — Full agent. The static build and both static checks passed. Edge and WebKit exercised the live site. Name ranges, portrait position, overflow, gallery links, figure dialogs, supplemental diagrams and language fragments were tested. Desktop and phone screenshots were inspected. QA.md records viewport scope.
 
 ## Decisions referenced
-D-20261203-180000-covers and D-20261203-003000-gallery.
+D-20261203-162800-profile, D-20261203-003000-gallery.
 
 ## Risks and unknowns
-Browsers with differing fonts and zoom can place the artwork at a different height. Verification used desktop browser viewports. The separate Sites host was last recorded at version 6.
+Device tests used emulated browser viewports. Benchmark magnitudes are specific to the conditions named in the source PRs. The previous alternate Sites deployment was outside this update.
 
 ## Next actions
-Use the canonical homepage for reviewing this revision.
+Use the canonical GitHub Pages homepage to review the layout and illustrations.
 
 ## User decisions required
 None.
