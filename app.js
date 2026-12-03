@@ -36,7 +36,7 @@
       status.textContent=zh?'已选中，请复制文本或下载 .bib。':'Text selected. Copy it or download the .bib file.';
     }
   }));
-  document.querySelectorAll('.paper-figure[href^="/assets/"], .figure-link[href^="/assets/"], .up-plate[href^="/assets/"]').forEach(link => link.addEventListener('click', event => {
+  document.querySelectorAll('.paper-figure[href^="/assets/"], .figure-link[href^="/assets/"], .up-plate, .up-diagram-link, .cover-tile').forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const dialog = document.createElement('dialog');
@@ -44,11 +44,19 @@
     dialog.setAttribute('aria-label', link.getAttribute('aria-label'));
     const close = document.createElement('button');
     close.className = 'button secondary'; close.textContent = zh ? '关闭 ×' : 'Close ×';
-    const figure = link.querySelector('img').cloneNode(); figure.loading = 'eager';
+    const figure = link.querySelector('img')?.cloneNode() || new Image();
+    figure.loading = 'eager';
     figure.src = link.href;
     if (link.dataset.detailAlt) figure.alt = link.dataset.detailAlt;
     dialog.append(close, figure);
-    if (link.classList.contains('up-plate')) {
+    if (link.matches('.cover-tile, .up-plate, .up-diagram-link')) {
+      if (link.dataset.story) {
+        const story = document.createElement('a');
+        story.href = link.dataset.story;
+        story.textContent = (zh ? '看这项贡献' : 'Read the contribution') + ' · ' + link.dataset.project + ' →';
+        story.className = 'cover-story-link';
+        dialog.append(story);
+      }
       const original = document.createElement('a');
       original.href = link.href;
       original.textContent = zh ? '打开原图' : 'Open full-size image';

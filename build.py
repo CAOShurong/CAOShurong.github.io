@@ -6,7 +6,7 @@ import json
 import hashlib
 from content import *
 from seo import metadata
-from credits import cards as credit_cards
+from credits import cards as credit_cards, cover_gallery
 
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'site'
@@ -107,6 +107,8 @@ def home(l):
         <a class="identity-name" href="{url('experience', l)}"><h1 id="identity-title">{name}<span lang="{'en' if l else 'zh-CN'}">{tx("曹书嵘", "Shurong Cao", l)}</span></h1></a>
         <p class="identity-role">{tx("Semiconductor devices & integration", "半导体器件与集成", l)}</p>
       </div>
+      <figure class="identity-portrait">{portrait(l)}<figcaption>{tx("Shurong Cao · Hong Kong", "曹书嵘 · 香港", l)}</figcaption></figure>
+      {cover_gallery(l)}
       <div class="identity-bio"><p>{bio}</p><p>{themes_text}</p>
         <div class="identity-links">
           {link(url('recognition', l), tx('Selected open source', '开源代表作', l), 'button')}
@@ -114,7 +116,6 @@ def home(l):
           {link('mailto:' + EMAIL, tx('Email', '邮件联系', l))}
         </div>
       </div>
-      <figure class="identity-portrait">{portrait(l)}<figcaption>{tx("Shurong Cao · Hong Kong", "曹书嵘 · 香港", l)}</figcaption></figure>
     </section>"""
     jumps = [('research-interests', 'Research interests', '研究方向'), ('selected-publications', 'Publications', '代表论文'),
              ('recognition', 'Open source', '开源代表作'), ('research-practice', 'Engineering projects', '工程项目')]
@@ -200,7 +201,7 @@ def shell(path,l,body,title,not_found=False):
     search_metadata=metadata(path,l,title,not_found=not_found)
     return f'''<!doctype html>
 <html lang="{language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf9fc">{search_metadata}<link rel="icon" href="/favicon.svg?v=3.1" type="image/svg+xml">{hero_preload}<link rel="stylesheet" href="/style.css?v={ASSET_VERSION}"><link rel="stylesheet" href="/contributions.css?v={ASSET_VERSION}"><script src="/app.js?v={ASSET_VERSION}" defer></script></head>
-<body data-edition="4.1" data-language="{language}" data-route="{path}"><a class="skip" href="#main">{tx('Skip to content','跳转到正文',l)}</a><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><div class="header-inner"><a class="signature-wordmark" href="{url('',l)}" aria-label="{tx('CAOShurong — Home','CAOShurong — 首页',l)}">CAOShurong</a><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">{tx('Menu','菜单',l)} <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="{tx('Main navigation','主导航',l)}">{nav}<a href="{url('contact',l)}" {"aria-current=page" if path=='contact' else ''}>{tx('Contact','联系',l)}</a><a class="github-nav" href="https://github.com/CAOShurong">GitHub ↗</a></nav><a class="language-switch" href="{alt}" lang="{'en' if l else 'zh-CN'}" hreflang="{'en' if l else 'zh-Hans'}" aria-label="{tx('切换到中文','Switch to English',l)}">{tx('中文','EN',l)}</a></div></header><main id="main" class="container { 'home' if not path else 'inner-page'}">{body}</main><footer class="site-footer"><div class="container"><div><a class="wordmark" href="{url('',l)}">{tx('Shurong Cao','曹书嵘',l)}</a><p>{tx('Semiconductor devices · Fabrication · Integration','半导体器件 · 工艺 · 集成',l)}</p></div><div class="footer-links"><button class="motion-toggle" type="button" aria-pressed="false">{tx("Pause motion Ⅱ","暂停动效 Ⅱ",l)}</button>{link('https://github.com/CAOShurong','GitHub ↗')}{link('mailto:'+EMAIL,tx('Email','邮件',l)+' ↗')}{link(url('contact',l),tx('Contact','联系',l))}</div><p class="copyright">© 2026 Shurong Cao · {tx('Updated December 2026','更新于 2026 年 12 月',l)}</p></div></footer></body></html>'''
+<body data-edition="4.2" data-language="{language}" data-route="{path}"><a class="skip" href="#main">{tx('Skip to content','跳转到正文',l)}</a><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><div class="header-inner"><a class="signature-wordmark" href="{url('',l)}" aria-label="{tx('CAOShurong — Home','CAOShurong — 首页',l)}">CAOShurong</a><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">{tx('Menu','菜单',l)} <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="{tx('Main navigation','主导航',l)}">{nav}<a href="{url('contact',l)}" {"aria-current=page" if path=='contact' else ''}>{tx('Contact','联系',l)}</a><a class="github-nav" href="https://github.com/CAOShurong">GitHub ↗</a></nav><a class="language-switch" href="{alt}" lang="{'en' if l else 'zh-CN'}" hreflang="{'en' if l else 'zh-Hans'}" aria-label="{tx('切换到中文','Switch to English',l)}">{tx('中文','EN',l)}</a></div></header><main id="main" class="container { 'home' if not path else 'inner-page'}">{body}</main><footer class="site-footer"><div class="container"><div><a class="wordmark" href="{url('',l)}">{tx('Shurong Cao','曹书嵘',l)}</a><p>{tx('Semiconductor devices · Fabrication · Integration','半导体器件 · 工艺 · 集成',l)}</p></div><div class="footer-links"><button class="motion-toggle" type="button" aria-pressed="false">{tx("Pause motion Ⅱ","暂停动效 Ⅱ",l)}</button>{link('https://github.com/CAOShurong','GitHub ↗')}{link('mailto:'+EMAIL,tx('Email','邮件',l)+' ↗')}{link(url('contact',l),tx('Contact','联系',l))}</div><p class="copyright">© 2026 Shurong Cao · {tx('Updated December 2026','更新于 2026 年 12 月',l)}</p></div></footer></body></html>'''
 
 def build():
     if OUT.resolve().parent != ROOT.resolve() or OUT.name != "site": raise RuntimeError("Unexpected build destination")
