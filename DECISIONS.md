@@ -52,3 +52,7 @@ The owner requested a more polished academic design and a current selection of m
 ## D-20261203-003000-gallery
 
 Select six examples for the homepage and ten for the bilingual gallery. Give priority to a demonstrable engineering outcome, a distinctive correction to scientific calculations, or an official contributor credit. Show FabIO, scikit-rf and pyxem with an editorial cover that opens a separate technical diagram. Keep benchmark conditions beside the results and link each story to its merged PR.
+
+## D-20261203-180000-covers
+
+The owner could not find the artwork from either homepage layout. Place three directly viewable covers beside the introduction on desktop and below the name and portrait on phones. Keep /#covers and /zh/#covers as permanent gallery links. Tapping the art opens the cover itself. Each featured story offers a separate diagram control.

@@ -1,35 +1,35 @@
 ---
 schema_version: portable-project-memory/v1
-handoff_revision: 26
-updated_at: "2026-12-03T00:41:45+08:00"
+handoff_revision: 27
+updated_at: "2026-12-03T16:01:33+08:00"
 updated_by: Codex
-base_revision: git:86a7145256c574a44ff9a267812efae5557b6288
-workspace_fingerprint: sha256:400c17939135ed8444262416dfce237ced818db62942fae2ac1bf2cd03f2d568
-context_fingerprint: sha256:5ffda4797e9382491b60ac0a970c7b05bac6c23f33e8cc5dd5de17f5499f1418
+base_revision: git:4b14b37823aefa60b061264ce0177fa1ab85a7fd
+workspace_fingerprint: sha256:f470775b4f844cd9c2b51c8035d53bedb54355405de36628b9b44e74634ebc9e
+context_fingerprint: sha256:81382d5ee70ad2d8a1c00aecfa9fafff6a6cf5d9131d3d814d38a3f37265bd6c
 status: complete
 ---
 # Project Handoff
 
 ## Current objective
-Publish a mobile-friendly, illustrated selection of distinctive merged contributions on the bilingual academic website.
+Make the concept covers immediately visible on desktop and phone and allow readers to enlarge the artwork itself.
 
 ## Confirmed state
-The homepage features six examples. The contribution page presents ten linked cases, their diagrams, three editorial covers and the official upstream acknowledgements. GitHub Pages published edition 4.1 at https://caoshurong.github.io/ from commit 86a7145256c574a44ff9a267812efae5557b6288 in run 46927484920. The canonical project checkout was synchronized and rebuilt.
+Edition 4.2 is live on the canonical GitHub Pages host. The gallery is at https://caoshurong.github.io/#covers and https://caoshurong.github.io/zh/#covers. Three labeled cover tiles sit in the first viewport in the tested layouts. Clicking the artwork opens the full cover. The case page contains a separate technical diagram link. The dated 162-PR snapshot and ten illustrated cases carry over from 4.1.
 
 ## Changed artifacts
-The selection, bilingual summaries and release links are in upstream.py and credits.py. The 13 WebP files and refreshed Noto subsets are recorded in ARTIFACTS.md. ASSET_SOURCES.md identifies the PR corresponding to each technical diagram. The current site's publication target is GitHub Pages.
+build.py, credits.py, contributions.css and app.js implement and style the entry points and image viewer. The existing 13 WebP assets are identified in ASSET_SOURCES.md and ARTIFACTS.md.
 
 ## Verification evidence
-PASS — Full agent. Both public-output checks passed. Local and public browser checks covered both languages and six phone, tablet and desktop viewport widths. QA.md records the routes and interactions. GitHub search counted 162 public merged PRs in 80 external repositories on December 3, 2026.
+PASS — Full agent. The Pages run 47062466084 published 4b14b37823aefa60b061264ce0177fa1ab85a7fd. Both static checks passed. QA.md records local and live browser checks including the three desktop sizes, first-viewport photo positions, full-size display, keyboard dismissal and gallery return links.
 
 ## Decisions referenced
-D-20261203-003000-gallery and D-20261202-210000-upstream.
+D-20261203-180000-covers and D-20261203-003000-gallery.
 
 ## Risks and unknowns
-The FabIO benchmark is specific to the reported Windows test, and the scikit-rf count is from the WR-10 simulation. Headless phone viewports were tested. Physical phones were not tested. The alternate public Sites host was last recorded at version 6.
+Browsers with differing fonts and zoom can place the artwork at a different height. Verification used desktop browser viewports. The separate Sites host was last recorded at version 6.
 
 ## Next actions
-Refresh the dated snapshot and selections when the owner requests another update.
+Use the canonical homepage for reviewing this revision.
 
 ## User decisions required
 None.

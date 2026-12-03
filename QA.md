@@ -172,3 +172,7 @@ The local build passed both existing check scripts. All 24 content routes had la
 ## December 3 mobile gallery
 
 The static build produced 24 bilingual routes. The internal-resource, fragment, privacy and search checks passed. Headless Edge opened the home and contribution pages on the local build and on GitHub Pages at 320, 360, 390, 430, 768 and 1440 CSS pixels. All ten gallery images decoded, the five homepage previews and lead story rendered, and the checked pages fit each viewport. Topic navigation, the Spectra deep link, switching its language, FabIO and pyxem figure dialogs, and links to both named release records passed. Chinese mobile and English desktop screenshots were visually reviewed. The dated search returned 162 public merged PRs across 80 external repositories.
+
+## December 3 cover discoverability
+
+The previous Chinese homepage placed its first contribution cover at y=2776 at 1440 × 900 and y=4746 at 390 × 844. On the live 4.2 Chinese homepage the three covers fit between y=200 and 572 on desktop and y=289 and 535 on mobile. Edge also checked 1280 × 720, 1024 × 650, 320 × 568, 768 × 850 and the English phone layout. All three covers opened at 1100 pixels, the selected case and its independent 900-pixel diagram opened, and the gallery link returned to the correct language. The ten case image dialogs and keyboard focus restoration passed on desktop. Both static check scripts passed.
